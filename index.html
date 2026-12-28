@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para ti amor 🤍</title>
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #ffd6e7,
+        #ffc0d9,
+        #ffe4ef
+    );
+
+    overflow-x: hidden;
+}
+
+/* PANTALLA DE BIENVENIDA */
+
+.bienvenida {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #ffd6e7,
+        #ffc0d9
+    );
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.bienvenida.oculta {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.bienvenida .corazon-inicio {
+    font-size: 75px;
+    animation: latido 1.5s infinite;
+    margin-bottom: 20px;
+}
+
+.bienvenida h1 {
+    color: #d65b91;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.bienvenida p {
+    color: #985b75;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 450px;
+    margin-bottom: 30px;
+}
+
+.boton-inicio {
+    border: none;
+    padding: 17px 28px;
+
+    border-radius: 30px;
+
+    background: #e98bb3;
+    color: white;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(214,91,145,0.3);
+
+    transition: 0.3s;
+}
+
+.boton-inicio:hover {
+    background: #d65b91;
+    transform: scale(1.06);
+}
+
+/* FLORES */
+
+.flor {
+    position: fixed;
+    font-size: 55px;
+    opacity: 0.55;
+    animation: flotar 5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.flor1 {
+    top: 5%;
+    left: 3%;
+}
+
+.flor2 {
+    bottom: 5%;
+    right: 3%;
+    animation-delay: 2s;
+}
+
+.flor3 {
+    top: 40%;
+    right: 5%;
+    font-size: 40px;
+    animation-delay: 1s;
+}
+
+/* CONTENEDOR */
+
+.contenedor {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    padding: 40px 15px;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* TARJETAS */
+
+.dedicatoria,
+.playlist,
+.galeria,
+.despedida {
+    width: 90%;
+    max-width: 850px;
+    padding: 35px 30px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.65);
+    border: 2px solid white;
+    border-radius: 30px;
+
+    box-shadow: 0 10px 40px rgba(226,100,150,0.15);
+    backdrop-filter: blur(12px);
+
+    animation: aparecer 1.5s ease;
+}
+
+/* TÍTULOS */
+
+h1 {
+    color: #d65b91;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #d65b91;
+}
+
+/* DEDICATORIA */
+
+.dedicatoria p {
+    color: #87445f;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.corazon {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: latido 1.5s infinite;
+}
+
+/* PLAYLIST */
+
+.playlist {
+    max-width: 550px;
+}
+
+.portada {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.portada img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(220,100,150,0.25);
+    transition: 0.3s;
+}
+
+.portada img:hover {
+    transform: scale(1.08);
+}
+
+.descripcion {
+    color: #985b75;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* CANCIONES */
+
+.canciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cancion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    background: #fff0f5;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.cancion:hover {
+    transform: translateY(-3px);
+    background: #ffe0eb;
+}
+
+.numero {
+    color: #d65b91;
+    font-size: 20px;
+    margin-right: 15px;
+}
+
+.info {
+    flex: 1;
+    text-align: left;
+}
+
+.info h3 {
+    color: #9e426b;
+    font-size: 16px;
+}
+
+.info p {
+    color: #bd7795;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.cancion button {
+    border: none;
+    background: #e98bb3;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    flex-shrink: 0;
+}
+
+.cancion button:hover {
+    background: #d65b91;
+    transform: scale(1.1);
+}
+
+/* GALERÍA */
+
+.galeria {
+    max-width: 850px;
+}
+
+.galeria h1 {
+    font-size: 28px;
+}
+
+.descripcion-galeria {
+    color: #985b75;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* CUADRÍCULA */
+
+.fotos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* FOTOS */
+
+.foto-card {
+    background: white;
+    padding: 10px 10px 18px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(180,90,130,0.15);
+    transition: transform 0.3s;
+    animation: aparecer 1s ease;
+}
+
+.foto-card:hover {
+    transform: translateY(-6px) rotate(-2deg);
+}
+
+.foto-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.foto-card p {
+    color: #a65379;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 12px 2px 0;
+}
+
+/* DESPEDIDA FINAL */
+
+.despedida {
+    max-width: 650px;
+    padding: 45px 30px;
+}
+
+.despedida .corazon-final {
+    font-size: 65px;
+    animation: latido 1.5s infinite;
+    margin-bottom: 20px;
+}
+
+.despedida h1 {
+    font-size: 29px;
+}
+
+.despedida p {
+    color: #985b75;
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+.firma {
+    color: #d65b91;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.final-corazones {
+    font-size: 25px;
+    margin-top: 25px;
+}
+
+/* ANIMACIONES */
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .contenedor {
+        padding: 25px 10px;
+        gap: 25px;
+    }
+
+    .dedicatoria,
+    .playlist,
+    .galeria,
+    .despedida {
+        width: 95%;
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .dedicatoria p {
+        font-size: 15px;
+    }
+
+    .fotos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .foto-card {
+        padding: 7px 7px 12px;
+    }
+
+    .foto-card p {
+        font-size: 11px;
+    }
+
+    .flor {
+        font-size: 35px;
+    }
+
+    .bienvenida h1 {
+        font-size: 26px;
+    }
+
+    .bienvenida p {
+        font-size: 15px;
+    }
+
+    .despedida p {
+        font-size: 16px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIAL -->
+
+<div class="bienvenida" id="bienvenida">
+
+    <div class="corazon-inicio">🤍</div>
+
+    <h1>TE AMO</h1>
+
+    <p>
+        Espero te guste mucho esta pagina, te amo linda.
+    </p>
+
+    <button class="boton-inicio" onclick="abrirPagina()">
+        Un recuerdo de lo mucho que te amo 🤍
+    </button>
+
+</div>
+
+<!-- FLORES -->
+
+<div class="flor flor1">🌸</div>
+<div class="flor flor2">🌷</div>
+<div class="flor flor3">🌺</div>
+
+<main class="contenedor" id="contenido">
+
+<!-- DEDICATORIA -->
+
+<section class="dedicatoria">
+
+    <div class="corazon">🤍</div>
+
+    <h1>hola linda, como esta?</h1>
+
+    <p>
+        Bueno, quiero decirte lo mucho que te amo
+        y que te extraño muchisimo.
+    </p>
+
+    <p>
+        te extraño muchisimo y te amo, todos los dias tengo lindos sueños juntos y 
+        espero que esos sueños sean realidad pronto, ojala tu pienses igual de lindo y tanto como yo. 
+    </p>
+
+    <p>
+        Quiero decirte que yo te esperare,
+        porque enserio yo quiero pasar mi vida junto a ti
+        te amo muchisimo y solo espero poder abrazarte,se que
+        lo que hice en el pasado fue horrible, pero ya cambie
+        y quiero demostrarte todo mi amor mas de lo que lo hago ahora,
+        ya no soy ese niño estupido, yo soy el hombre que te ama y muere por ti
+        que te piensa todo el dia, que te sueña todas las noches, que te espera
+        con esperanza intacta, te amo muchisimo te amo te amo te amo con locura
+        te amo demasiado. Aqui te hago una recopilacion de cosas que me hacen
+        pensar en ti y espero que tu tambien pienses en mi y te guste este pequeño
+        regalo.
+    </p>
+
+    <p>
+        Te amo infinita e incondicionalmente
+        Siempre para toda la vida por los siglos de los siglos tuyo
+        Matias Nahuel Albornos Millares
+    </p>
+
+    <h2>
+        Te amo mi masita de alfajor de chocolate 🤍
+    </h2>
+
+</section>
+
+<!-- PLAYLIST -->
+
+<section class="playlist">
+
+    <div class="portada">
+        <img src="nosotros.jpeg" alt="Nosotros">
+    </div>
+
+    <h1>Oda al amor 🤍</h1>
+
+    <p class="descripcion">
+        sabes que toda mi musica es para ti y desde mi corazon
+        canto por tu amor
+    </p>
+
+    <div class="canciones">
+
+        <div class="cancion">
+            <span class="numero">01</span>
+            <div class="info">
+                <h3>Amor completo</h3>
+                <p>🤍</p>
+            </div>
+            <button onclick="reproducir('amor completo.mp3', this)">▶</button>
+        </div>
+
+        <div class="cancion">
+            <span class="numero">02</span>
+            <div class="info">
+                <h3>lago en el cielo</h3>
+                <p>eres mi paisaje soñado</p>
+            </div>
+            <button onclick="reproducir('lago en el cielo.mp3', this)">▶</button>
+        </div>
+
+        <div class="cancion">
+            <span class="numero">03</span>
+            <div class="info">
+                <h3>morena</h3>
+                <p>mi morena bella 🤍</p>
+            </div>
+            <button onclick="reproducir('morena.mp3', this)">▶</button>
+        </div>
+
+        <div class="cancion">
+            <span class="numero">04</span>
+            <div class="info">
+                <h3>luna</h3>
+                <p>mi lugar seguro siempre</p>
+            </div>
+            <button onclick="reproducir('luna.mp3', this)">▶</button>
+        </div>
+
+        <div class="cancion">
+            <span class="numero">05</span>
+            <div class="info">
+                <h3>muchacha ojos de papel</h3>
+                <p>te amo mas que al rock</p>
+            </div>
+            <button onclick="reproducir('muchacha ojos de papel.mp3', this)">▶</button>
+        </div>
+
+        <div class="cancion">
+            <span class="numero">06</span>
+            <div class="info">
+                <h3>seminare</h3>
+                <p>se que dirias que si</p>
+            </div>
+            <button onclick="reproducir('seminare.mp3', this)">▶</button>
+        </div>
+
+        <div class="cancion">
+            <span class="numero">07</span>
+            <div class="info">
+                <h3>lisa</h3>
+                <p>te amo infinita e incondicional 🤍</p>
+            </div>
+            <button onclick="reproducir('lisa.mp3', this)">▶</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALERÍA -->
+
+<section class="galeria">
+
+    <h1>Nuestros pequeños infinitos 🤍</h1>
+
+    <p class="descripcion-galeria">
+        18 recuerdos que guardo con todo mi corazón.
+        Porque cada momento contigo es un tesoro.
+    </p>
+
+    <div class="fotos" id="galeria-fotos"></div>
+
+</section>
+
+<!-- DESPEDIDA FINAL -->
+
+<section class="despedida">
+
+    <div class="corazon-final">🤍</div>
+
+    <h1>espero que te hay gustado esta pequeña pagina</h1>
+
+    <p>
+        te amo muchisimo linda, si puedes llamame ni bien veas esto o cuentame que tal te parecio
+        , porfavor, te amo.
+    </p>
+
+    <p>
+        Gracias por todo lo lindo que me has dado y espero pronto podamos seguir siendo felices juntos.
+    </p>
+
+    <p>
+        solo te pido dame la oportunida de arreglar todo porfavor, te esperare, tu ya sabes que dia esperare y ese dia no te salvares de mi jsjsj.
+    </p>
+
+    <div class="firma">
+        Te amo infinita e incondicionalmente.<br>
+        Siempre tuyo,<br>
+        Matias Nahuel Albornos Millares.
+    </div>
+
+    <div class="final-corazones">
+        🌷 🤍 🌸
+    </div>
+
+</section>
+
+</main>
+
+<!-- AUDIO -->
+
+<audio id="audio"></audio>
+
+<script>
+
+/* PANTALLA DE BIENVENIDA */
+
+function abrirPagina() {
+
+    const bienvenida = document.getElementById("bienvenida");
+
+    bienvenida.classList.add("oculta");
+
+    setTimeout(() => {
+        bienvenida.style.display = "none";
+    }, 1000);
+
+}
+
+/* REPRODUCTOR */
+
+const audio = document.getElementById("audio");
+let botonActual = null;
+
+function reproducir(cancion, boton) {
+
+    if (
+        botonActual === boton &&
+        !audio.paused
+    ) {
+        audio.pause();
+        boton.textContent = "▶";
+        return;
+    }
+
+    if (botonActual) {
+        botonActual.textContent = "▶";
+    }
+
+    audio.pause();
+    audio.src = cancion;
+    botonActual = boton;
+
+    boton.textContent = "…";
+
+    audio.play()
+        .then(() => {
+            boton.textContent = "❚❚";
+        })
+        .catch(error => {
+            boton.textContent = "▶";
+            console.error("Error de audio:", error);
+            alert("No se pudo reproducir. Revisa el nombre y la ubicación del archivo MP3.");
+        });
+
+}
+
+audio.addEventListener("ended", () => {
+    if (botonActual) {
+        botonActual.textContent = "▶";
+        botonActual = null;
+    }
+});
+
+audio.addEventListener("pause", () => {
+    if (botonActual && audio.ended) {
+        botonActual.textContent = "▶";
+    }
+});
+
+/* RECUERDOS */
+
+const recuerdos = [
+    { imagen: "img1.jpeg", frase: "Siempre ame tu locura." },
+    { imagen: "img2.jpeg", frase: "jsjsjs te amo." },
+    { imagen: "img3.jpeg", frase: "mi morenita linda." },
+    { imagen: "img4.jpeg", frase: "tu cariño es lo mejor que me puede pasar." },
+    { imagen: "img5.jpeg", frase: "jsjssj no me peguess." },
+    { imagen: "img6.jpeg", frase: "te amo." },
+    { imagen: "img7.jpeg", frase: "amo esta foto." },
+    { imagen: "img8.jpeg", frase: "adoro y anhelo esta foto, te amo." },
+    { imagen: "img9.jpeg", frase: "mi masita de alfajor de chocolate." },
+    { imagen: "img10.jpeg", frase: "amo hacerte sonreir." },
+    { imagen: "img11.jpeg", frase: "nuestro numero." },
+    { imagen: "img12.jpeg", frase: "felicidad pura quiero abrazarte." },
+    { imagen: "img13.jpeg", frase: "te adoro mucho." },
+    { imagen: "img14.jpeg", frase: "MUAAAAAAAAAK." },
+    { imagen: "img15.jpeg", frase: "te adoro mi vida linda te amo." },
+    { imagen: "img16.jpeg", frase: "un abrazo tuyo es la descarga de todo el dolor que puedo tener." },
+    { imagen: "img17.jpeg", frase: "amo ser tuyo." },
+    { imagen: "img18.jpeg", frase: "la que lo inicio todo." }
+];
+
+const contenedorFotos = document.getElementById("galeria-fotos");
+
+recuerdos.forEach((recuerdo, indice) => {
+
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "foto-card";
+
+    const imagen = document.createElement("img");
+    imagen.src = recuerdo.imagen;
+    imagen.alt = "Nuestro recuerdo " + (indice + 1);
+    imagen.loading = "lazy";
+
+    imagen.onerror = function() {
+        console.error("No se encontró la fotografía: " + recuerdo.imagen);
+        imagen.alt = "No se pudo cargar la fotografía " + (indice + 1);
+    };
+
+    const frase = document.createElement("p");
+    frase.textContent = recuerdo.frase;
+
+    tarjeta.appendChild(imagen);
+    tarjeta.appendChild(frase);
+
+    contenedorFotos.appendChild(tarjeta);
+
+});
+
+</script>
+
+</body>
+</html>
